@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.HashSet;
 
 public class StarfleetManager {
 
@@ -78,8 +79,18 @@ public class StarfleetManager {
 	 * any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		Set<String> weaponSet= new HashSet<String>();
+		for(Spaceship spaceship: fleet){
+			if (spaceship instanceof myAbstractBattleship){
+				List<Weapon> weapons = ((myAbstractBattleship)spaceship).getWeapon();
+				for(Weapon weapon: weapons){
+					weaponSet.add(weapon.getName());
+				}
+			}
+		}
+		return weaponSet;
+
+
 
 	}
 
