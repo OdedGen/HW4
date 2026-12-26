@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.HashSet;
 
+
 public class StarfleetManager {
 
 	/**
@@ -174,8 +175,37 @@ public class StarfleetManager {
 	 * has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map <OfficerRank, Integer> ranksCountMap = new HashMap<>();
+		List<Map.Entry<OfficerRank, Integer>> result = new ArrayList<>();
+		Comparator<Map.Entry<OfficerRank,Integer>> comparator = new Comparator<Map.Entry<OfficerRank,Integer>>() {
+			@Override
+			public int compare(Map.Entry<OfficerRank,Integer> a,Map.Entry<OfficerRank,Integer> b){
+				if(Integer.compare(a.getValue(),b.getValue())!=0){
+					return a.getValue().compareTo(b.getValue());
+				}
+					return a.getKey().compareTo(b.getKey());
+
+			}
+		};
+		for(Spaceship spaceship: fleet){
+			List<Officer> officerList = new ArrayList<>();
+
+			for(CrewMember crewMember:spaceship.getCrewMembers()){
+				if (crewMember instanceof Officer){
+					officerList.add((Officer)crewMember);
+				}
+				
+			}
+			for(Officer officer: officerList){
+			ranksCountMap.put(officer.getRank(), ranksCountMap.getOrDefault(officer.getRank(),0) +1);}
+		}
+		for(Map.Entry<OfficerRank,Integer> mapEntry:ranksCountMap.entrySet()){
+			result.add(mapEntry);
+		}
+		result.sort(comparator);
+		return result;
+
 	}
+	
 
 }
