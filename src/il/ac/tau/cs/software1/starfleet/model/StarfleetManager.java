@@ -65,8 +65,11 @@ public class StarfleetManager {
 	 * maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost(Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		int total = 0;
+		for(Spaceship spaceship: fleet){
+			total += spaceship.getAnnualMaintenanceCost();
+		}
+		return total;
 
 	}
 
