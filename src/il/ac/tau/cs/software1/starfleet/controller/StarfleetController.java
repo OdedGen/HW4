@@ -50,7 +50,7 @@ public class StarfleetController {
 			}
 		}
 	}
-	
+
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
