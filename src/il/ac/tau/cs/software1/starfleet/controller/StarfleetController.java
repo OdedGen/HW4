@@ -21,8 +21,10 @@ public class StarfleetController {
 		this.fleet = fleet;
 		this.view = view;
 		this.fleet.addListener(()->refresh()) ;
+		this.view.setCommissionCallback(ship-> commission(ship));
+		this.view.setDecommissionCallback((ship)-> decommission(ship));
+		this.view.setReportCallback(()-> report());
 
-		// TODO (Question 14): set the three callbacks of the view
 		refresh();
 	}
 
@@ -37,16 +39,32 @@ public class StarfleetController {
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		String shipName = form.name;
+		if(shipName == null||shipName.isBlank()){
+			view.showError("A ship must have a name"); 
+		}
+		else{
+			Spaceship ship = ShipFactory.create(form);
+			if(fleet.add(ship) == false){
+				view.showError("The fleet already has a ship named " + shipName);
+			}
+		}
 	}
+	
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if(ship == null){
+			view.showError("No ship is selected");
+		}
+		else{
+			fleet.remove(ship);
+		}
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(fleet.getShips());
+		view.showReport(report);
 	}
 }
